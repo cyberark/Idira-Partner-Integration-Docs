@@ -22,6 +22,7 @@ is explicitly permitted.
 - [AGENTS.md](AGENTS.md): Machine entry point — read order, stop rules, permitted use
 - [The Partner Integration Journey](docs/journey.md): The five stages, the gates, and what is graded
 - [Which Integration Do I Select?](docs/decision-guide.md): Routes what you build to a form option and a kit
+- [Integration Selector](docs/integration-selector.md): Interview script — ask the partner one question at a time about what the integration does, then return the form option, kit and status. The decision guides win on any disagreement
 - [Development Kits Index](docs/index.md): Catalog of every workflow and kit, with status
 
 ## Cross-cutting requirements

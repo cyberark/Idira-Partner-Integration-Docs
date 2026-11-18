@@ -8,6 +8,7 @@ Each kit gives a technology partner everything needed to build an integration: t
 
 - **[The Partner Integration Journey](docs/journey.md)** — read this first. The whole path in five stages, what you do, what we do, and what each gate expects. It tells you that the certification checklist is graded and that a working demonstration is mandatory while you can still act on both.
 - **[Which Integration Do I Select?](docs/decision-guide.md)** — maps what you are building to the right option on the integration request form and the right kit
+- **[Integration Selector](docs/integration-selector.md)** — the same routing as an interview: give it to your AI assistant, or read it as a flowchart, and answer a few questions about what your integration does
 - **[Development Kits Index](docs/index.md)** — the catalog, once you know which kit you need
 - **[Telemetry reference](docs/telemetry-reference.md)** — the one requirement every kit shares, with working code and test vectors
 - **[Marketplace listing standards](docs/marketplace-standards.md)** — what certification requires
