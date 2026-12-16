@@ -4,10 +4,10 @@
 **Dev Kit:** Identity Verification MFA
 **Idira Product:** Idira Identity Security Platform (Idira Identity)
 **Type:** Certification Checklist
-**Status:** Preview — not a settled gate yet
-**Version:** 1.0
+**Status:** Available
+**Version:** 1.1
 **Author:** Idira Technical Alliances
-**Last Updated:** 2026-12-15
+**Last Updated:** 2026-12-16
 
 ---
 
@@ -23,10 +23,8 @@ an OIDC provider that Idira Identity uses as a sign-in factor (external identity
 Mechanism).
 PAIRS WITH: development-guide.md in this directory.
 
-THIS CHECKLIST IS PREVIEW AND IS NOT A SETTLED GATE. Mechanism usage is an early access feature that
-Idira enables per tenant on request. Do not tell a partner that passing it certifies the integration,
-and do not promise a Marketplace listing on it. Confirm the current gate with an Idira Technical
-Alliances contact before a partner submits against this file.
+THIS CHECKLIST IS AVAILABLE. Mechanism usage is an early access feature that Idira enables per tenant
+on request, so a partner must have it enabled on their test tenant before they can build or be tested.
 
 WHAT THIS INTEGRATION ACTUALLY IS: the partner builds and operates an OIDC provider; Idira Identity is
 the relying party and the customer configures it. There is no Idira API the partner calls. Most checks
@@ -74,10 +72,9 @@ marketplace-standards.md
 This checklist defines what Idira reviews in an identity verification, biometric, or liveness
 integration that acts as a sign-in factor in Idira Identity.
 
-> **Preview status.** This kit is not a certifiable path yet. The checks below are the intended
-> gate and are worth building against now, but confirm the current requirements with your Idira
-> Technical Alliances contact before submitting. Mechanism usage is an early access feature that
-> Idira enables per tenant.
+> **Prerequisite.** Mechanism usage for external identity providers is an early access feature that
+> Idira enables per tenant on request. Ask your Idira Technical Alliances contact to enable it on your
+> test tenant before you build.
 
 Items marked **Required** are gate criteria. Items marked **Recommended** are best-practice
 validations that reviewers note but do not block on.
@@ -211,16 +208,12 @@ I confirm that the integration meets the requirements above and is ready for Idi
 
 ## Submitting This Checklist
 
-> **This kit is Preview.** It is not a certifiable path yet, so this checklist is not a settled gate
-> and submitting it does not by itself open a certification review. Complete it as a build target
-> and confirm the current position with your Idira Technical Alliances contact before you submit.
-
 | Step | What to do |
 |:---|:---|
 | **1. Fill in the attestation above** | Partner name, integration name, version, what the check proves, date, and a contact who can answer review questions |
 | **2. Email your submission** | Send to `cybr-bizdevtech@paloaltonetworks.com` with your tracking reference in the subject line. Attach this completed checklist, your customer documentation, and the evidence section 7 asks for. There is no upload portal |
 | **3. Offer a demonstration** | Highly recommended, not a gate. Include a shareable link to your 2–5 minute demo video, **or** state in the email that you want the live walkthrough call and your Idira Technical Alliances contact will schedule it |
-| **4. Expect an outcome** | While the kit is Preview, expect a conversation with your Idira Technical Alliances contact about the current gate. Once it is Available: either certification approval, or an itemized gap list to remediate and resubmit — review restarts on resubmission rather than resuming mid-way |
+| **4. Expect an outcome** | Either certification approval, or an itemized gap list to remediate and resubmit — review restarts on resubmission rather than resuming mid-way |
 
 **Then: get listed.** Listing follows certification. Listing content has its own standards — title
 format, short description, and overview structure — in
@@ -233,4 +226,5 @@ format, short description, and overview structure — in
 
 | Date | Change | Author |
 |:---|:---|:---|
+| 2026-12-16 | **[Updated]** v1.1 — The checklist is **Available** and is a certification gate. Mechanism usage remains an early access feature enabled per tenant on request. | Idira Technical Alliances |
 | 2026-12-15 | **[Added]** v1.0 — First publication, as the second kit in the Identity Access Management workflow, for identity verification and biometric vendors that act as a sign-in factor in Idira Identity. Published as **Preview**: Mechanism usage is an early access feature, and the development guide's section 9 lists what Idira documentation does not state. | Idira Technical Alliances |

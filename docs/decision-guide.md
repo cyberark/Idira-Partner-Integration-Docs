@@ -1,9 +1,9 @@
 # Which Integration Do I Select?
 
 **Type:** Top-Level Decision Guide
-**Version:** 1.11
+**Version:** 1.12
 **Author:** Idira Technical Alliances
-**Last Updated:** 2026-12-15
+**Last Updated:** 2026-12-16
 
 ---
 
@@ -80,7 +80,7 @@ Find the row that describes your integration. Read the linked guide before you s
 | **Triggers identity or privilege response actions** in Idira from your XDR, SIEM, or SOAR — lock a user, force logout, terminate a privileged session, expire a password | Idira Identity Security Platform | [Identity Response kit](identity-response/response-actions/development-guide.md) — **Preview**, see §4 |
 | **Establishes workload identity** — your platform runs, routes, hosts, or already issues identities for workloads, and attests what they are so they reach Idira without a distributed secret | Idira Secrets Management — *but see §4* | [Workload Identity decision guide](workload-identity/decision-guide.md) → SWA Federation — **Preview**, see §4 |
 | **Provisions, reconciles, or certifies identities and entitlements** held in Idira from your IGA platform — joiner/mover/leaver via SCIM, entitlement reads for access reviews, role membership | Idira Identity Access Management | [Identity Governance & Provisioning checklist](identity-access-management/identity-governance/certification-checklist.md) — **Preview**, no development guide yet, see §4 |
-| **Verifies who a person is as an extra step at sign-in** — an identity verification, biometric, or liveness check that your service runs as an OpenID Connect provider | Idira Identity Access Management | [Identity Verification MFA kit](identity-access-management/idv-mfa/development-guide.md) — **Preview** |
+| **Verifies who a person is as an extra step at sign-in** — an identity verification, biometric, or liveness check that your service runs as an OpenID Connect provider | Idira Identity Access Management | [Identity Verification MFA kit](identity-access-management/idv-mfa/development-guide.md) |
 | Lets **Idira broker and record a privileged session** into your web application, injecting vaulted credentials into its login form | *No exact form option — see §4* | [PSM Connectors kit](psm-connectors/web-connection-component/development-guide.md) |
 
 **Two or more rows fit?** That is normal and usually means two integrations, not one ambiguous integration. Submit the primary one and note the second in the description — they are assessed together but tracked separately.
@@ -128,7 +128,7 @@ If none of those fits, your integration is most likely **SSO** or **WPM (Workfor
 
 **The Identity Governance & Provisioning kit is Preview, and has no development guide yet.** Its certification checklist is published so you can build against the intended gate, but the kit is marked **Preview** in [`index.md`](index.md) — not a certifiable path yet. Until the guide is published, build from the Idira documentation named in each checklist row's `Source` cell, and talk to your Idira Technical Alliances contact before committing engineering time.
 
-**The Identity Verification MFA kit is Preview.** Its development guide and certification checklist are both published, but the kit is marked **Preview** in [`index.md`](index.md) — not a certifiable path yet. Mechanism usage for external identity providers, which this kit depends on, is an early access feature that Idira enables per tenant on request, so confirm it with your Idira Technical Alliances contact before you build. It is a different feature from the Idira Identity Verification workflow, which scores a user at sign-up and does not use OpenID Connect.
+**The Identity Verification MFA kit depends on an early access feature.** Mechanism usage for external identity providers is enabled per tenant by Idira on request, so ask your Idira Technical Alliances contact to enable it on your test tenant before you build. The kit is not the Idira Identity Verification workflow, which scores a user at sign-up and does not use OpenID Connect.
 
 **The Identity Response kit is still Preview.** Its development guide is usable and its certification checklist is published, but the kit is marked **Preview** in [`index.md`](index.md) — not yet a certifiable path — and several API field names in the guide are still marked `[TBD]`. Talk to your Idira Technical Alliances contact before committing engineering time to it, so you know which parts are settled.
 
@@ -168,6 +168,7 @@ Use current names in all documentation and certification submissions.
 
 | Version | Date | Change |
 |:---|:---|:---|
+| 1.12 | 2026-12-16 | **[Updated]** The Identity Verification MFA row and note no longer say Preview. The note now states the early access prerequisite. — Idira Technical Alliances |
 | 1.11 | 2026-12-15 | **[Added]** A §2 row and a §4 Preview note for the new Identity Verification MFA kit in Idira Identity Access Management. — Idira Technical Alliances |
 | 1.10 | 2026-11-02 | **[Fixed]** The §4 SWA Federation note states that the JWT-SVID federation exchange is documented in that kit's development guide Section 6.1, with non-JWT SVID types the one point still to confirm, matching the kit's own guide and checklist. |
 | 1.9 | 2026-10-19 | **[Fixed]** The §2 Identity Response row now gives the kit's status as **Preview**, the value `index.md` uses. No row, form option or kit mapping changed | Idira Technical Alliances |

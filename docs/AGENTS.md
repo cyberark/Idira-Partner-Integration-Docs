@@ -184,7 +184,7 @@ field are all worth reporting; that is how the corpus gets fixed.
 ### Change Log
 
 - **[Added]** v1.7 — The `identity-access-management/idv-mfa/` kit added to the graph in §4, taking the corpus to eighteen kits
-  across nine workflows. It is Preview and has both a development guide and a certification checklist.
+  across nine workflows. It is Available and has both a development guide and a certification checklist.
   No read order, stop rule or requirement changed. — Idira Technical Alliances
 - **[Fixed]** v1.6 — `credential-rotation/` and `psm-connectors/` now carry a workflow decision guide, so the §4
   table lists both as having one. No read order, stop rule or requirement changed. — Idira Technical Alliances

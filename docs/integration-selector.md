@@ -1,9 +1,9 @@
 # Integration Selector — Interactive Agent
 
 **Type:** Agent Instructions and Question Flow
-**Version:** 1.7
+**Version:** 1.8
 **Author:** Idira Technical Alliances
-**Last Updated:** 2026-12-15
+**Last Updated:** 2026-12-16
 
 ---
 
@@ -388,7 +388,7 @@ Every result link in Section 3 lands here; find the named row. **Form option** i
 
 - **Form option:** Idira Identity Access Management
 - **Kit:** [Guide](identity-access-management/idv-mfa/development-guide.md) · [Checklist](identity-access-management/idv-mfa/certification-checklist.md)
-- **Status:** **Preview**
+- **Status:** Available
 
 #### Result: Identity Governance & Provisioning
 
@@ -448,6 +448,7 @@ description.
 
 | Version | Date | Change |
 |:---|:---|:---|
+| 1.8 | 2026-12-16 | **[Updated]** The Identity Verification MFA result is **Available**. — Idira Technical Alliances |
 | 1.7 | 2026-12-15 | **[Added]** Branch G now routes an identity verification, biometric, or liveness check used as a sign-in factor to the new **Identity Verification MFA** kit, and the later options are re-lettered. — Idira Technical Alliances |
 | 1.6 | 2026-11-18 | **[Updated]** The summary defines the primary integration. — Idira Technical Alliances |
 | 1.5 | 2026-11-18 | **[Updated]** Added a closing summary for multiple results (Available first, Preview last, shared form options) and a question that separates workload identity from secret retrieval. — Idira Technical Alliances |

@@ -4,10 +4,10 @@
 **Use Case:** Identity Verification MFA — an identity verification or biometric vendor acts as a sign-in factor
 **Idira Product:** Idira Identity Security Platform (Idira Identity)
 **Type:** Development Guide
-**Status:** Preview — not a settled gate yet
-**Version:** 1.0
+**Status:** Available
+**Version:** 1.1
 **Author:** Idira Technical Alliances
-**Last Updated:** 2026-12-15
+**Last Updated:** 2026-12-16
 
 > **Not sure this is the right guide?** Use this guide if you are an identity verification (IDV), biometric, or liveness vendor whose service can run as an OpenID Connect (OIDC) provider, and you want a customer's Idira Identity users to complete your check as an additional factor at sign-in. If you want single sign-on into your product, or you provision users, this is not the kit — see the [decision guide](../../decision-guide.md).
 
@@ -28,9 +28,8 @@ existing directory user.
 INTEGRATION PATTERN: OIDC authorization code flow, with Idira Identity as the relying party and the
 partner's service as the OpenID provider. The partner builds and operates the OIDC provider; the
 customer configures Idira Identity. There is no Idira API the partner calls for this kit.
-STATUS: Preview. Mechanism usage is an early access feature that Idira enables per tenant on request.
-Do not tell a partner that passing the checklist certifies the integration, and do not promise a
-Marketplace listing on it. Confirm the current gate with an Idira Technical Alliances contact.
+STATUS: Available. Mechanism usage is an early access feature that Idira enables per tenant on request;
+a partner must have it enabled on their test tenant before building.
 
 NOT THIS KIT:
 - The Idira Identity Verification workflow (Settings > Users > Identity Verification). That is a
@@ -298,4 +297,5 @@ customer something about them. Ask your Idira Technical Alliances contact.
 
 | Version | Date | Change |
 |:---|:---|:---|
+| 1.1 | 2026-12-16 | **[Updated]** The kit is **Available**, and is open for development and certification. Mechanism usage remains an early access feature that your Idira Technical Alliances contact enables per tenant on request. — Idira Technical Alliances |
 | 1.0 | 2026-12-15 | **[Added]** First publication, as the second kit in the Identity Access Management workflow, for identity verification and biometric vendors that act as a sign-in factor in Idira Identity. Published as **Preview**: Mechanism usage is an early access feature, and section 9 lists the points Idira documentation does not state. — Idira Technical Alliances |

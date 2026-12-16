@@ -63,7 +63,7 @@ is explicitly permitted.
 ## Identity Access Management
 
 - [Identity Governance & Provisioning checklist](docs/identity-access-management/identity-governance/certification-checklist.md): Provision, reconcile, and certify identities and entitlements in Idira from a partner IGA platform — SCIM provisioning, entitlement read, role membership, PAM objects. **Preview** — not a certifiable path yet, and the development guide is not yet published: build from the Idira documentation each checklist row cites rather than reconstructing a guide
-- [Identity Verification MFA](docs/identity-access-management/idv-mfa/development-guide.md): Run an identity verification, biometric, or liveness check as a sign-in factor in Idira Identity, as an OIDC provider that Idira uses as an external identity provider with Usage set to Mechanism. **Preview** ([checklist](docs/identity-access-management/idv-mfa/certification-checklist.md))
+- [Identity Verification MFA](docs/identity-access-management/idv-mfa/development-guide.md): Run an identity verification, biometric, or liveness check as a sign-in factor in Idira Identity, as an OIDC provider that Idira uses as an external identity provider with Usage set to Mechanism. ([checklist](docs/identity-access-management/idv-mfa/certification-checklist.md))
 
 ## Other workflows
 
