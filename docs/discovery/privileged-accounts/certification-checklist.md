@@ -87,7 +87,7 @@ To achieve Idira certification for a Privileged Accounts Discovery integration, 
 
 | #   | Check                                                                                                                        | Requirement |
 | :-- | :--------------------------------------------------------------------------------------------------------------------------- | :---------- |
-| 4.1 | The `source` field is set on every add request, identifying the scanning product (e.g. `Wiz`, `ServiceNow`) | Required | [docs: Add a discovered account](https://docs.cyberark.com/manage/latest/en/content/discovery/discovery-discoveredaccountsservice-add.htm) |
+| 4.1 | The `source` field is set on every add request, identifying the scanning product (for example, your product's name) | Required | [docs: Add a discovered account](https://docs.cyberark.com/manage/latest/en/content/discovery/discovery-discoveredaccountsservice-add.htm) |
 | 4.2 | Account `type`, `subType` and `identifiers` submitted match a supported mapping in the Types of accounts reference | Required | [docs: Types of accounts that can be sent via API](https://docs.cyberark.com/manage/latest/en/content/discovery/discovery-apis/discovery-api-types.htm) |
 | 4.3 | Every onboard request targets an explicitly chosen Safe and Platform — never an undocumented default                         | Required    | House rule — certification programme |
 | 4.4 | Field mapping from the partner's scan record to the documented onboarding parameters is complete and consistent between runs | Required    | House rule — certification programme |
