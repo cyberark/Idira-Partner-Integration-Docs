@@ -5,9 +5,9 @@
 **Idira Product:** Idira Identity Access Management (Idira Cloud Directory, via the Idira Identity SCIM server and Identity APIs)  
 **Type:** Certification Checklist  
 **Status:** Preview — not a settled gate yet  
-**Version:** 1.0  
+**Version:** 1.1  
 **Author:** Idira Technical Alliances  
-**Last Updated:** 2026-10-14  
+**Last Updated:** 2026-12-16  
 
 ---
 
@@ -119,7 +119,7 @@ when the pattern they name is part of the submission.
 | 2.3 | The service user's role holds only the administrative rights the declared patterns need: **User Management** and **Role Management** for A–C, plus **Vault Management** only if D is in scope. The service user is **never** a member of System Administrator | Required | Idira docs — Identity: Configure the SCIM server (URL pending); OWASP ASVS 5.0.0 V13.3.2 |
 | 2.4 | The OAuth2 Client app's scope restricts **Allowed REST APIs** to what the integration calls — `scim*` for SCIM, `Redrock/query` for reads, and the specific Roles endpoints for pattern C. `.*` is not used | Required | Idira docs — Identity: Custom OAuth2 Client (URL pending); OWASP ASVS 5.0.0 V10.2.3 |
 | 2.5 | Access tokens are obtained programmatically with the client credentials flow (`/oauth2/token/<app ID>`) rather than a bearer token created by hand in the Admin Portal | Recommended | [docs: Use the client credentials flow](https://docs.cyberark.com/developer/latest/en/content/developer/oauth/client-cred-flow.htm) |
-| 2.6 | If a hand-created bearer token is used instead of 2.5, its expiry is tracked, the customer is warned before it lapses, and an expired token surfaces as an authentication failure — provisioning never stops silently | Required | Idira docs — Identity: Provision SailPoint users to the Idira Cloud Directory with SCIM (URL pending) |
+| 2.6 | If a hand-created bearer token is used instead of 2.5, its expiry is tracked, the customer is warned before it lapses, and an expired token surfaces as an authentication failure — provisioning never stops silently | Required | Idira docs — Identity: Provision users to the Idira Cloud Directory with SCIM (URL pending) |
 | 2.7 | Token lifespan on the OAuth2 Client app is set to more than 10 minutes | Recommended | Idira docs — Identity: Custom OAuth2 Client (URL pending) |
 | 2.8 | Access tokens are cached and reused until `expires_in` — not requested per API call | Recommended | [docs: Use the client credentials flow](https://docs.cyberark.com/developer/latest/en/content/developer/oauth/client-cred-flow.htm) |
 | 2.9 | The service user's client ID and secret are stored in a secrets manager — not hardcoded, not in source control, and not in plain-text connector configuration | Required | OWASP ASVS 5.0.0 V13.3.1 |
@@ -139,7 +139,7 @@ when the pattern they name is part of the submission.
 | 3.7 | Filters use only the documented operators (`eq`, `sw`, `co`, `ew`) and attributes (users: `userName`, `displayName`, `active`; groups: `displayName`, `id`, `members.display`, `members.value`) | If in scope | Idira docs — Identity: Manage users with SCIM endpoints (URL pending) |
 | 3.8 | The SCIM `schemas` array is included in every payload that carries enterprise or custom attributes; custom attributes use `urn:scim:schemas:extension:custom:2.0`; LinkedObject attributes are treated as read-only and never written | If in scope | Idira docs — Identity: Manage users with SCIM endpoints (URL pending) |
 | 3.9 | Writes target **Cloud Directory users only**. Users sourced from Active Directory, LDAP, Azure AD, or Google Directory are not created, changed, or deleted through SCIM, and the integration reports them as governed in their source directory rather than as deprovisioned in Idira | If in scope | Idira docs — Identity: Manage users with SCIM endpoints (URL pending) |
-| 3.10 | Every provisioned `userName` carries a login suffix that exists on the tenant; a missing suffix is reported as a configuration error, not retried | If in scope | Idira docs — Identity: Provision SailPoint users to the Idira Cloud Directory with SCIM (URL pending) |
+| 3.10 | Every provisioned `userName` carries a login suffix that exists on the tenant; a missing suffix is reported as a configuration error, not retried | If in scope | Idira docs — Identity: Provision users to the Idira Cloud Directory with SCIM (URL pending) |
 | 3.11 | The SCIM `id` returned on create is stored as the correlation key; `userName` alone is not used as the key, since PATCH can change it | If in scope | Idira docs — Identity: Manage users with SCIM endpoints (URL pending) |
 | 3.12 | Deletes are idempotent: an error on deleting a user or group that no longer exists is reconciled as already-removed, not reported as a failed revocation | If in scope | Idira docs — Identity: Manage users with SCIM endpoints (URL pending) |
 | 3.13 | On Idira Privileged Access Manager Self-Hosted, group queries use only `eq` on `displayName` — `id`, `members.display`, and `members.value` filters are unsupported there | If in scope | Idira docs — Identity: Manage groups with SCIM endpoints (URL pending) |
@@ -182,7 +182,7 @@ when the pattern they name is part of the submission.
 | # | Check | Requirement | Source |
 |:--|:------|:------------|:-------|
 | 6.1 | PAM objects are managed only through the SCIM server's PAM resource types (`Containers`, `ContainerPermissions`, `PrivilegedData`, `PrivilegedDataPermissions`) as returned by `/scim/ResourceTypes` | If in scope | Idira docs — Identity: Discover SCIM server implementation details (URL pending) |
-| 6.2 | The Vault Management right is held by the service user's role only when pattern D is declared | If in scope | Idira docs — Identity: Provision SailPoint users to the Idira Cloud Directory with SCIM (URL pending); OWASP ASVS 5.0.0 V13.3.2 |
+| 6.2 | The Vault Management right is held by the service user's role only when pattern D is declared | If in scope | Idira docs — Identity: Provision users to the Idira Cloud Directory with SCIM (URL pending); OWASP ASVS 5.0.0 V13.3.2 |
 | 6.3 | For Idira Privileged Access Manager Self-Hosted, the documented SCIM setup for PAM is a stated customer prerequisite | If in scope | Idira docs — PAM - Self-Hosted: Set up SCIM for PAM - Self-Hosted (URL pending) |
 | 6.4 | Privileged data values (credentials held in Safes) are never logged or persisted by the partner platform | If in scope | OWASP ASVS 5.0.0 V16.2.5; OWASP ASVS 5.0.0 V14.2.2 |
 
@@ -330,4 +330,5 @@ format, short description, and overview structure — in
 
 | Date | Change | Author |
 |:---|:---|:---|
+| 2026-12-16 | **[Updated]** v1.1 — Source citations describe the SCIM provisioning topic without naming a specific platform. No check or requirement changed. | Idira Technical Alliances |
 | 2026-10-14 | **[Added]** v1.0 — First publication, as the first kit in the Identity Access Management workflow, for identity governance and administration platforms that provision, reconcile, and certify identities and entitlements in Idira. Published as **Preview**, ahead of its development guide, so it is not a settled gate. Four patterns are declared per submission — SCIM provisioning, entitlement read, role membership, and PAM objects — and checks marked `If in scope` apply only to the patterns declared. The gates particular to this kit are the Cloud Directory boundary on SCIM writes (3.9), the SCIM server's lack of bulk and ETag support (3.3, 3.4), PUT replacing the whole record (3.6), the mass-deprovisioning guard (4.6), and the prohibition on System Administrator assignment (2.3, 4.4). The demonstration is recommended and does not block certification. Security checks carry a `Source` naming the OWASP ASVS 5.0.0 control or the Idira document behind them; cells reading `(URL pending)` carry no link because no verified URL exists yet | Idira Technical Alliances |

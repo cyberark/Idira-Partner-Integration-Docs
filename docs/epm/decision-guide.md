@@ -2,9 +2,9 @@
 
 **Workflow:** EPM
 **Type:** Decision Guide
-**Version:** 1.3
+**Version:** 1.4
 **Author:** Idira Technical Alliances
-**Last Updated:** 2026-11-02
+**Last Updated:** 2026-12-16
 
 ---
 
@@ -42,7 +42,7 @@ FILES IN THIS DIRECTORY:
 | Use Case | What it enables | Best for |
 |:---------|:----------------|:---------|
 | [Audit Events](audit-events/development-guide.md) | Stream EPM privilege and application control audit events into a partner security platform | SIEM, observability, and analytics platforms ingesting endpoint security telemetry |
-| [Ticketing — JIT Admin Elevation](ticketing-jit/development-guide.md) | Gate Just-in-Time local admin elevation on an approval workflow in a partner ticketing system | ITSM and ticketing platforms (ServiceNow, Jira, BMC Remedy, Freshservice) |
+| [Ticketing — JIT Admin Elevation](ticketing-jit/development-guide.md) | Gate Just-in-Time local admin elevation on an approval workflow in a partner ticketing system | ITSM and ticketing platforms |
 | [SOC Response — XDR/SOAR Endpoint Containment](soc-response/development-guide.md) | Trigger real-time privilege restriction on a suspicious endpoint from an XDR detection or SOAR playbook | XDR, SOAR, and SIEM platforms with response playbook or automation capability |
 
 ---
@@ -110,5 +110,6 @@ The environment differs by use case: see stage 2 of [The Partner Integration Jou
 
 | Version | Date | Change |
 |:---|:---|:---|
+| 1.4 | 2026-12-16 | **[Updated]** The ticketing row describes the platform category without naming products. No kit, status or requirement changed. — Idira Technical Alliances |
 | 1.3 | 2026-11-02 | **[Fixed]** §6 links the published Ticketing — JIT Admin Elevation checklist; it previously said the checklist was in development. **[Added]** A pointer to the partner journey for the per-use-case environment and the path to listing. |
 | 1.2 | 2026-10-02 | **[Fixed]** Replaced the unexpanded acronym `TAM` with `Idira Technical Alliances contact`. It was never expanded anywhere in this corpus and collides with Technical Account Manager — a role this programme does not have — so neither a partner nor their AI tooling could resolve who to contact. No requirement, level or process changed. Also added this change log — the file previously carried none, so no revision before this one is recorded. — Idira Technical Alliances |

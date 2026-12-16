@@ -5,8 +5,8 @@
 **Type:** Self-Service Guide  
 **Author:** Idira Technical Alliances  
 **Source:** Idira Docs — JIT Policy Definition API + Idira Marketplace  
-**Version:** 1.3  
-**Last Updated:** 2026-10-08
+**Version:** 1.4  
+**Last Updated:** 2026-12-16
 
 ---
 
@@ -128,7 +128,7 @@ development-guide.md → certification-checklist.md → marketplace-standards.md
 
 ## 1. Overview
 
-This guide describes how to integrate a partner ticketing system (e.g. ServiceNow, Jira, BMC Remedy) with **Idira® Endpoint Privilege Manager (EPM)** to automate Just-in-Time (JIT) admin elevation.
+This guide describes how to integrate a partner ticketing system with **Idira® Endpoint Privilege Manager (EPM)** to automate Just-in-Time (JIT) admin elevation.
 
 In a JIT elevation workflow, an end user requests temporary administrator access on a managed endpoint. Instead of granting standing admin rights, EPM gates the elevation behind an approval process. The integration with a ticketing system creates a closed loop:
 
@@ -440,10 +440,10 @@ All certified integrations must include the `x-cybr-telemetry` HTTP header, Base
 
 | Field              | Header Key | Required | Example                       |
 | :----------------- | :--------- | :------- | :---------------------------- |
-| IntegrationName    | `in`       | Yes      | `in=ServiceNow JIT Elevation` |
+| IntegrationName    | `in`       | Yes      | `in=Acme JIT Elevation` |
 | IntegrationType    | `it`       | Yes      | `it=JIT`                      |
 | IntegrationVersion | `iv`       | Yes      | `iv=1.0`                      |
-| VendorName         | `vn`       | Yes      | `vn=ServiceNow`               |
+| VendorName         | `vn`       | Yes      | `vn=Acme Corporation`            |
 | VendorVersion      | `vv`       | No       | `vv=Vancouver`                |
 
 ---
@@ -461,6 +461,7 @@ For full parameter schemas, error code tables, and additional API operations, re
 
 | Version | Date | Change |
 |:---|:---|:---|
+| 1.4 | 2026-12-16 | **[Updated]** Examples use generic names instead of specific ticketing products. No requirement changed. — Idira Technical Alliances |
 | 1.3 | 2026-10-08 | **[Fixed]** Every policy call is addressed under a Set: `/EPM/API/<Version>/Sets/<SetId>/Policies/Server` for create and `…/Policies/Server/<PolicyId>` for details, update and delete — the previous `/Policies/JIT` paths do not exist. The target computer's agent ID is resolved with Get endpoints (`POST /Sets/<SetId>/Endpoints/search`), not `GET /Sets`. `Duration` and `KillRunningApps` are sent as a number and a boolean. **[Added]** `IsIncluded: true` on executors; the 30-per-minute policy API limit; the `<Version>` format; the EPM server-name host. **[Removed]** `AccountType 2` (manual), which EPM has deprecated. An integration built to v1.2 must update every policy path | Idira Technical Alliances |
 | 1.2 | 2026-10-02 | **[Fixed]** Replaced the unexpanded acronym `TAM` with `Idira Technical Alliances contact`. It was never expanded anywhere in this corpus and collides with Technical Account Manager — a role this programme does not have — so neither a partner nor their AI tooling could resolve who to contact. No requirement, level or process changed. — Idira Technical Alliances |
 | 1.1 | 2026-09-30 | **[Added]** AI context block, completing the agent-readable layer across the dev-kit corpus — this was the last of the fifteen development guides. It leads with direction (the partner **writes** policy into EPM here, the inverse of the EPM Audit kit that reads events out) and carries across the dispatcher-URL warning the sibling guide states and this one omits. It records the cross-kit auditing trap in both directions — `Audit: true` always and never disabled here, against the Credential Provider kits' requirement that CP/CCP audit logging be **disabled** for production — and enumerates the magic numbers an agent cannot guess: `PolicyType` 40, `Action` 20, `ExecutorType` 0/1, the five `AccountType` values, and `Duration` in hours over a 1–120 range. Two structural points are called out that this guide does not make explicit: an `Executors` entry needs an EPM Agent ID GUID resolved via `GET /Sets` rather than a hostname from the ticket, and `DELETE` is three separately graded paths (rejection, early closure, incident revocation) rather than optional cleanup. It also points at the checklist's §6 Approval Integrity before the ticket flow is designed, naming check 6.4 specifically — the elevation target must not be alterable between approval and policy creation, which is a real privilege-escalation hole in an otherwise working integration and which nothing in this guide implies. One **discrepancy** is recorded rather than resolved: Section 6.1's example body sends `"Duration": "2"` and `"KillRunningApps": "true"` as quoted strings alongside an unquoted `"Audit": true`, while Section 7's table types the first two as Number and Boolean; the block advises following the exercised example and confirming with the Idira Technical Alliances contact rather than silently normalising. Also added the `**Version:**` and `**Last Updated:**` header fields and this change log — the file previously carried neither, so no revision before this one is recorded. No guidance was changed. — Idira Technical Alliances |

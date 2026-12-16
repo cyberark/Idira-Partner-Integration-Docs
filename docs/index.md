@@ -3,7 +3,7 @@
 **Maintained by:** Idira Technical Alliances  
 **Contact:** `cybr-bizdevtech@paloaltonetworks.com`  
 **Last Updated:** 2026-12-16  
-**Version:** 1.11
+**Version:** 1.12
 
 ---
 
@@ -169,7 +169,7 @@ Package a connection component that lets Idira Privileged Session Manager (PSM) 
 Let a partner platform that runs, routes, or hosts workloads establish SPIFFE identity for them, so those workloads authenticate to Idira with a short-lived attested SVID instead of a distributed secret. Covers **Secure Workload Access (SWA)**, which is delivered as part of Secrets Manager SaaS rather than as a standalone product — `workload-identity/` is a use-case label, not a product name. One kit, so the [Decision Guide](workload-identity/decision-guide.md) confirms the integration belongs in this workflow rather than in Secrets Management or Discovery, which is where it is most often misfiled: establishing an identity and using one to fetch a secret are different integrations. Note that "SWA" also abbreviates the unrelated Secure Web Application Connectors Framework — see the decision guide before matching a kit. **Preview.**
 
 ### Identity Response
-Let any partner XDR, SIEM, or SOAR platform trigger deterministic identity and privilege response actions in Idira in real time — lock or disable a user, force logout, expire a password, remove a privileged role, list/terminate/suspend privileged sessions, rotate or verify a credential, vault a flagged account, and disable a Secure Infrastructure Access policy. Idira acts as a stateless execution engine: the playbook resolves the target entity, runs the action, and reads back per-action status. Idira SaaS only. Applies to platforms such as Palo Alto Cortex (XSIAM / XSOAR), Google Security Operations, and Splunk.
+Let any partner XDR, SIEM, or SOAR platform trigger deterministic identity and privilege response actions in Idira in real time — lock or disable a user, force logout, expire a password, remove a privileged role, list/terminate/suspend privileged sessions, rotate or verify a credential, vault a flagged account, and disable a Secure Infrastructure Access policy. Idira acts as a stateless execution engine: the playbook resolves the target entity, runs the action, and reads back per-action status. Idira SaaS only. Applies to any XDR, SIEM, or SOAR platform with playbook or integration-command capability.
 
 ### Identity Access Management
 Let a partner identity governance and administration (IGA) platform provision, reconcile, and certify identities and entitlements held in Idira — users, groups, and membership through the Idira Identity SCIM server; entitlement reads for reconciliation and access certification; role membership; and, optionally, PAM objects (Safes and Safe permissions). The partner platform is the governance authority and Idira is a governed target. One kit, **Identity Governance & Provisioning**, whose certification checklist is published ahead of its development guide — until the guide is published, build from the Idira documentation named in each checklist row. Single sign-on and Workforce Password Management are Identity Access Management use cases with no kit yet. **Preview.**
@@ -197,7 +197,7 @@ All certified integrations must include the `x-cybr-telemetry` HTTP header on ev
 
 | Field | Header Key | Required | Example |
 |:------|:-----------|:---------|:--------|
-| IntegrationName | `in` | Yes | `in=Azure Sentinel Audit` |
+| IntegrationName | `in` | Yes | `in=Acme Audit Connector` |
 | IntegrationType | `it` | Yes | `it=SIEM` |
 | IntegrationVersion | `iv` | Yes | `iv=1.0` |
 | VendorName | `vn` | Yes | `vn=Microsoft` |
@@ -213,6 +213,7 @@ PSM Web Connection Components are the one exception and carry no telemetry requi
 
 | Version | Date | Change |
 |:---|:---|:---|
+| 1.12 | 2026-12-16 | **[Updated]** Example values in the catalogue use generic names, and the Identity Response description names no specific platforms. No kit, status or requirement changed. — Idira Technical Alliances |
 | 1.11 | 2026-12-16 | **[Updated]** The **Identity Verification MFA** kit is **Available**. Its prerequisite, Mechanism usage on your test tenant, is an early access feature enabled per tenant on request. No other kit, status or requirement changed. — Idira Technical Alliances |
 | 1.10 | 2026-12-15 | **[Added]** The **Identity Verification MFA** kit in the Identity Access Management workflow, taking the inventory to 18 kits across 9 workflows. It is **Preview**: an identity verification or biometric vendor runs as an OIDC provider that Idira Identity uses as a sign-in factor, and Mechanism usage is an early access feature enabled per tenant. — Idira Technical Alliances |
 | 1.9 | 2026-11-09 | **[Removed]** The draft integration-guide templates for Secrets Management and their links. They are withdrawn until they complete documentation review. No kit, status or requirement was changed. — Idira Technical Alliances |

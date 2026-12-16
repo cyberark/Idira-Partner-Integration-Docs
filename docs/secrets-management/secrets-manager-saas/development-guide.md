@@ -4,8 +4,8 @@
 **Integration:** Secrets Manager SaaS (Conjur Cloud)  
 **Type:** Development Guide  
 **Author:** Idira Technical Alliances  
-**Version:** 1.3  
-**Last Updated:** 2026-10-08
+**Version:** 1.4  
+**Last Updated:** 2026-12-16
 
 ---
 
@@ -323,10 +323,10 @@ All certified integrations must include the `x-cybr-telemetry` HTTP header, Base
 
 | Field | Header Key | Required | Example |
 |:------|:-----------|:---------|:--------|
-| IntegrationName | `in` | Yes | `in=HashiCorp Vault Sync` |
+| IntegrationName | `in` | Yes | `in=Acme Vault Sync` |
 | IntegrationType | `it` | Yes | `it=SecretsManager` |
 | IntegrationVersion | `iv` | Yes | `iv=1.0` |
-| VendorName | `vn` | Yes | `vn=HashiCorp` |
+| VendorName | `vn` | Yes | `vn=Acme Corporation` |
 | VendorVersion | `vv` | No | `vv=1.15` |
 
 ---
@@ -343,6 +343,7 @@ All certified integrations must include the `x-cybr-telemetry` HTTP header, Base
 
 | Version | Date | Change |
 |:---|:---|:---|
+| 1.4 | 2026-12-16 | **[Updated]** Examples use generic names. No requirement changed. — Idira Technical Alliances |
 | 1.3 | 2026-10-08 | **[Fixed]** The authenticate login is `host/<workload-id>`, URL-encoded — the `host/` prefix was missing from every example. Client certificate authentication works only through Secrets Manager Edge, so it is no longer presented as the strongest option for SaaS workloads. **[Added]** The AWS IAM, Azure and Google Cloud authenticators and the JWT authenticator reference; `Accept-Encoding: base64` for a pre-encoded token; the 8-minute token lifetime; fully-qualified IDs in batch retrieval, and that batch retrieval does not support dynamic secrets. **[Removed]** The unsourced 50-per-batch figure. An integration that authenticates without the `host/` prefix must add it | Idira Technical Alliances |
 | 1.2 | 2026-10-02 | **[Fixed]** Replaced the unexpanded acronym `TAM` with `Idira Technical Alliances contact`. It was never expanded anywhere in this corpus and collides with Technical Account Manager — a role this programme does not have — so neither a partner nor their AI tooling could resolve who to contact. No requirement, level or process changed. — Idira Technical Alliances |
 | 1.1 | 2026-09-30 | **[Added]** AI context block, completing the agent-readable layer across the dev-kit corpus. It leads with the four things generated code gets wrong in the authenticate call — the API key goes in the request **body** under `Content-Type: text/plain` rather than a header, the Workload ID must be URL-encoded (an unencoded ID 404s and reads as a missing workload), the retrieval header is `Authorization: Token token="…"` and not `Bearer` with the token possibly needing Base64-encoding first, and `<account>` is the literal `conjur` rather than the tenant or partner name. It also records that **token lifetime is not published**, so an agent must not generate a fixed-duration refresh timer and must handle a 401 by re-authenticating once; that SWA federation (SPIFFE) is a separate fourth auth path with three 2026 attestation additions that each remove a provisioning step; that an AI agent is a workload and must never carry an embedded static key; and the graded limits from Section 7 (batch of 50, 1000-object query cap, 500 req/s, `data` policy, one workload identity per client). One gap is recorded rather than filled: check 4.2 grades dual-account support and this guide does not document it, and CP/CCP's `VirtualUsername` Vault query syntax does not transfer to Conjur variable paths. Also added the `**Version:**` and `**Last Updated:**` header fields and this change log — the file previously carried neither, so no revision before this one is recorded. No guidance was changed. — Idira Technical Alliances |
