@@ -1,9 +1,9 @@
 # Integration Selector — Interactive Agent
 
 **Type:** Agent Instructions and Question Flow
-**Version:** 1.6
+**Version:** 1.7
 **Author:** Idira Technical Alliances
-**Last Updated:** 2026-11-18
+**Last Updated:** 2026-12-15
 
 ---
 
@@ -228,13 +228,14 @@ AI agent? Same questions. Never give an agent a long-lived API key in an environ
 
 - **a.** Provision, reconcile or certify identities from an IGA platform → [Identity Governance & Provisioning](#result-identity-governance--provisioning)
 - **b.** SSO or workforce passwords (WPM) → no kit. Use [Section 5](#5-when-nothing-fits); select Idira Identity Access Management and describe it
-- **c.** MFA or other → no kit. Use [Section 5](#5-when-nothing-fits); ask the Idira Technical Alliances contact which form option applies
-- **d.** It triggers response actions → [Branch E](#branch-e--triggering-an-action)
-- **e.** It discovers identities → [Branch C](#branch-c--reporting-discovered-assets)
-- **f.** It retrieves secrets → [Branch A](#branch-a--fetching-secrets)
-- **g.** More info
+- **c.** An identity verification, biometric, or liveness check used as an MFA factor at sign-in → [Identity Verification MFA](#result-identity-verification-mfa)
+- **d.** Other MFA or other → no kit. Use [Section 5](#5-when-nothing-fits); ask the Idira Technical Alliances contact which form option applies
+- **e.** It triggers response actions → [Branch E](#branch-e--triggering-an-action)
+- **f.** It discovers identities → [Branch C](#branch-c--reporting-discovered-assets)
+- **g.** It retrieves secrets → [Branch A](#branch-a--fetching-secrets)
+- **h.** More info
 
-> **More info.** (a) joiner/mover/leaver via SCIM, entitlement reads for access reviews. Most things that sound like identity management are d, e or f.
+> **More info.** (a) joiner/mover/leaver via SCIM, entitlement reads for access reviews. (c) your service verifies who a person is, for example a liveness or ID document check, as an extra step at sign-in. Most things that sound like identity management are e, f or g.
 
 ---
 
@@ -383,6 +384,12 @@ Every result link in Section 3 lands here; find the named row. **Form option** i
 - **Kit:** [Guide](workload-identity/swa-federation/development-guide.md) · [Checklist](workload-identity/swa-federation/certification-checklist.md)
 - **Status:** **Preview**
 
+#### Result: Identity Verification MFA
+
+- **Form option:** Idira Identity Access Management
+- **Kit:** [Guide](identity-access-management/idv-mfa/development-guide.md) · [Checklist](identity-access-management/idv-mfa/certification-checklist.md)
+- **Status:** **Preview**
+
 #### Result: Identity Governance & Provisioning
 
 - **Form option:** Idira Identity Access Management
@@ -441,6 +448,7 @@ description.
 
 | Version | Date | Change |
 |:---|:---|:---|
+| 1.7 | 2026-12-15 | **[Added]** Branch G now routes an identity verification, biometric, or liveness check used as a sign-in factor to the new **Identity Verification MFA** kit, and the later options are re-lettered. — Idira Technical Alliances |
 | 1.6 | 2026-11-18 | **[Updated]** The summary defines the primary integration. — Idira Technical Alliances |
 | 1.5 | 2026-11-18 | **[Updated]** Added a closing summary for multiple results (Available first, Preview last, shared form options) and a question that separates workload identity from secret retrieval. — Idira Technical Alliances |
 | 1.4 | 2026-11-18 | **[Updated]** Every question has a More info option with a short explanation; question and option wording shortened. — Idira Technical Alliances |

@@ -1,9 +1,9 @@
 # AGENTS.md — Machine Entry Point
 
 **Type:** Repository Manifest
-**Version:** 1.6
+**Version:** 1.7
 **Author:** Idira Technical Alliances
-**Last Updated:** 2026-10-19
+**Last Updated:** 2026-12-15
 
 ---
 
@@ -114,7 +114,7 @@ Workflows and kits:
 | `identity-response/` | no | `response-actions/` |
 | `psm-connectors/` | yes | `web-connection-component/` |
 | `workload-identity/` | yes — inbound boundary, not kit choice | `swa-federation/` |
-| `identity-access-management/` | no | `identity-governance/` — checklist only, guide not yet published |
+| `identity-access-management/` | no | `identity-governance/` — checklist only, guide not yet published; `idv-mfa/` |
 
 Every kit directory holds exactly two files: `development-guide.md` and `certification-checklist.md`,
 with one exception: `identity-access-management/identity-governance/` is Preview and publishes its
@@ -183,6 +183,9 @@ field are all worth reporting; that is how the corpus gets fixed.
 
 ### Change Log
 
+- **[Added]** v1.7 — The `identity-access-management/idv-mfa/` kit added to the graph in §4, taking the corpus to eighteen kits
+  across nine workflows. It is Preview and has both a development guide and a certification checklist.
+  No read order, stop rule or requirement changed. — Idira Technical Alliances
 - **[Fixed]** v1.6 — `credential-rotation/` and `psm-connectors/` now carry a workflow decision guide, so the §4
   table lists both as having one. No read order, stop rule or requirement changed. — Idira Technical Alliances
 - **[Fixed]** v1.5 — The licence note now names *Palo Alto Networks, Inc.* as the party to credit,

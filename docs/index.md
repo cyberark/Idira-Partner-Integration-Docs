@@ -2,8 +2,8 @@
 
 **Maintained by:** Idira Technical Alliances  
 **Contact:** `cybr-bizdevtech@paloaltonetworks.com`  
-**Last Updated:** 2026-11-09  
-**Version:** 1.9
+**Last Updated:** 2026-12-15  
+**Version:** 1.10
 
 ---
 
@@ -22,18 +22,18 @@ ANSWERS: "What kits exist, and where does each one live?"
 DOES NOT ANSWER: anything about how to build. Every build fact is in a kit.
 CONTACT: cybr-bizdevtech@paloaltonetworks.com
 
-THE INVENTORY IS 17 KITS ACROSS 9 WORKFLOWS: Discovery (4), Secrets Management (4), EPM (3),
+THE INVENTORY IS 18 KITS ACROSS 9 WORKFLOWS: Discovery (4), Secrets Management (4), EPM (3),
 Credential Rotation (1), Audit Service (1), Identity Response (1), PSM Connectors (1), Workload
-Identity (1), Identity Access Management (1). Every kit is a development-guide.md +
+Identity (1), Identity Access Management (2). Every kit is a development-guide.md +
 certification-checklist.md pair in its own directory, with ONE exception:
 `identity-access-management/identity-governance` publishes its checklist ahead of its development
 guide. Do not reconstruct the missing guide — the Idira documentation named in each checklist row's
 `Source` cell is the build reference until it is published. If a partner names a product that is not in the table below, there is NO kit for it — say
 so rather than adapting the nearest one, and route the request to the Idira Technical Alliances contact.
 
-THE STATUS COLUMN IS LOAD-BEARING, NOT DECORATION. THREE kits carry a status other than Available —
-`identity-response/response-actions`, `workload-identity/swa-federation`, and
-`identity-access-management/identity-governance` — and none is a certifiable path yet: a partner can build against them, but do not present their checklists as settled
+THE STATUS COLUMN IS LOAD-BEARING, NOT DECORATION. FOUR kits carry a status other than Available —
+`identity-response/response-actions`, `workload-identity/swa-federation`,
+`identity-access-management/identity-governance`, and `identity-access-management/idv-mfa` — and none is a certifiable path yet: a partner can build against them, but do not present their checklists as settled
 gates or promise a Marketplace listing on them. The Workload Identity kit documents its federation
 exchange in its development guide Section 6.1; one point — non-JWT SVID types — is still to confirm,
 so do not let an agent reconstruct it from SPIFFE or SPIRE material. Every other kit is Available. Read the status cell
@@ -134,6 +134,7 @@ development-guide.md → certification-checklist.md → marketplace-standards.md
 | [Workload Identity](workload-identity/)     | —                                            | [Decision Guide](workload-identity/decision-guide.md)                                    | —                                                                                      | —         |
 | [Workload Identity](workload-identity/)     | SWA Federation                               | [Development Guide](workload-identity/swa-federation/development-guide.md)               | [Checklist](workload-identity/swa-federation/certification-checklist.md)               | Preview   |
 | Identity Access Management                  | Identity Governance & Provisioning           | *Not yet published*                                                                      | [Checklist](identity-access-management/identity-governance/certification-checklist.md) | Preview   |
+| Identity Access Management                  | Identity Verification MFA                    | [Development Guide](identity-access-management/idv-mfa/development-guide.md)             | [Checklist](identity-access-management/idv-mfa/certification-checklist.md)             | Preview   |
 
 > **Status key:** *Available* — the kit is complete and open for development and certification.
 > *Preview* — the kit is published for early review and is not yet a certifiable path: you can build
@@ -212,6 +213,7 @@ PSM Web Connection Components are the one exception and carry no telemetry requi
 
 | Version | Date | Change |
 |:---|:---|:---|
+| 1.10 | 2026-12-15 | **[Added]** The **Identity Verification MFA** kit in the Identity Access Management workflow, taking the inventory to 18 kits across 9 workflows. It is **Preview**: an identity verification or biometric vendor runs as an OIDC provider that Idira Identity uses as a sign-in factor, and Mechanism usage is an early access feature enabled per tenant. — Idira Technical Alliances |
 | 1.9 | 2026-11-09 | **[Removed]** The draft integration-guide templates for Secrets Management and their links. They are withdrawn until they complete documentation review. No kit, status or requirement was changed. — Idira Technical Alliances |
 | 1.8 | 2026-11-04 | **[Added]** Decision-guide rows for Credential Rotation and PSM Connectors. **[Fixed]** PSM Connectors is no longer stated as Self-Hosted only; it supports Idira Privileged Access Manager Self-Hosted and Idira Privileged Access Manager SaaS with a Connector server. — Idira Technical Alliances |
 | 1.7 | 2026-11-02 | **[Fixed]** The AI context block states that the Workload Identity kit documents its federation exchange in its development guide Section 6.1, with non-JWT SVID types the one point still to confirm. No kit, status or requirement changed. |

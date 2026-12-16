@@ -1,9 +1,9 @@
 # Idira Marketplace Integration Contribution Standards
 
 **Type:** Reference Guide  
-**Version:** 1.11  
+**Version:** 1.12  
 **Author:** Idira Technical Alliances  
-**Last Updated:** 2026-10-19
+**Last Updated:** 2026-12-16
 
 ---
 
@@ -133,6 +133,7 @@ Use the provided example for each use case (see Section 3). If no example is ava
 **Short Description:**
 - SSO: `Provide secure access with Single Sign-On and MFA for [company name]`
 - MFA: `Provide secure access with MFA using [company name]`
+- An identity verification, biometric, or liveness check used as a sign-in factor (the Identity Verification MFA kit) uses the MFA short description.
 
 **Idira Solution:** Identity Governance  
 **Idira Products:** Palo Alto Networks Idira® Privileged Access Manager Self-Hosted, Idira Privileged Access Manager SaaS, Idira Identity, Idira Identity Flows, Idira Identity Security Platform
@@ -289,6 +290,7 @@ Ongoing for each development kit. Include configuration steps, diagrams, prerequ
 
 | Date | Change | Author |
 |:---|:---|:---|
+| 2026-12-16 | **[Updated]** v1.12 — The SSO and MFA use case states that an identity verification factor uses the MFA short description. No title format, overview structure or other standard changed. | Idira Technical Alliances |
 | 2026-10-19 | **[Updated]** v1.11 — The `Configuration guide` asset note in the AI context block and §5 now states the rule a partner acts on: enter the name by hand, exactly as written, as an HTML link. No standard, string, field or submission route changed. | Idira Technical Alliances |
 | 2026-10-14 | **[Updated]** v1.10 — The AI context block said "Sync Identities Between Systems" has no dev kit. The new `identity-access-management/identity-governance` kit is that bucket's integration, so the block now names it and notes it is Preview, leaving "Enable SSO or MFA for Users" as the one bucket with no kit. Kit counts moved from sixteen to seventeen. No standard, bucket or short description changed. | Idira Technical Alliances |
 | 2026-10-05 | **[Fixed]** v1.9 — The AI context block stated the corpus as fifteen kits and `index.md` as "the catalogue of all 15 kits". Both went stale when `workload-identity/swa-federation` was added in `3a6469c`, so this file — the last node in the routing chain and the one an agent reads at listing time — was contradicting the six files above it. Counts corrected to sixteen. Also added the case the §3 bucket-mapping note never covered: it enumerated buckets with no kit, but not the inverse, and there is now one — workload identity is not any of the ten use cases. The note says to route the bucket question to the Idira Technical Alliances contact rather than file under *Other / Not Sure* or map it to "Manage Secrets for Apps or Services", which describes the opposite operation, and records that the kit is Preview so listing is not open on it and no partner is blocked today. This mirrors what that kit's own certification checklist already tells the partner, which until now this file did not corroborate. No standard, string, bucket, product entry or submission route changed | Idira Technical Alliances |
