@@ -5,7 +5,7 @@
 **Idira Product:** Idira Identity Security Platform (Idira Identity)
 **Type:** Development Guide
 **Status:** Available
-**Version:** 1.2
+**Version:** 1.3
 **Author:** Idira Technical Alliances
 **Last Updated:** 2026-12-17
 
@@ -45,8 +45,10 @@ one provider — see section 9 for what is NOT stated):
   (up to 256 characters). The scope in the documented example is `openid`.
 - Idira Identity does not send a pushed authorization request. A provider client that REQUIRES PAR
   rejects the request.
-- The callback is `<tenant URL>/OIDCFederation/CallBack` as shown on the Outbound Metadata tab. The
-  match against the registered redirect URI is exact and case-sensitive.
+- The callback is the **Redirect URL** shown on the Outbound Metadata tab. The match against the
+  registered redirect URI is exact and case-sensitive. Idira documentation writes the path as
+  `<tenant URL>/OIDCFederation/callback`, and one sandbox test showed `CallBack`, so copy the value
+  from the tab and never type it.
 - User matching: with "Map federated user to existing directory user" = Required, sign-in is denied
   when no directory user matches. A claim name is case-sensitive.
 - A Mechanism provider has no Group Mappings and no Routing Rules tabs.
@@ -139,14 +141,28 @@ standards-conformant has to line up with it.
 | Discovery | Reads the metadata URL entered on the **Inbound Metadata** tab. The URL must use `https://`; an `http://` URL is not saved | Publish a discovery document and an authorization, token, and JWKS endpoint over TLS |
 | Grant | Authorization Code, with an optional **Enable PKCE** checkbox | Support `response_type=code`. Support PKCE, and let it be switched on or off per client so it can match the customer's setting |
 | Pushed authorization requests | Does not send a pushed authorization request | The client Idira Identity uses must **not require** PAR. A provider that requires it rejects the request (see section 8) |
-| Scope | Sends `openid` (the documented example). The **Outbound Metadata** tab lists `openid`, `profile`, `email` and `phone` and lets the customer change them | Allow `openid`, or no ID token is returned. Reject nothing else the customer leaves on the list, or the customer must remove it (`invalid_scope`) |
+| Scope | Sends `openid` (the documented example). In one sandbox test the **Outbound Metadata** tab also listed `profile`, `email` and `phone` and let the customer change them. Idira documentation does not describe that field | Allow `openid`, or no ID token is returned. Reject nothing else the customer leaves on the list, or the customer must remove it (`invalid_scope`) |
 | Login hint | Sends the Idira user name, percent-encoded, in `login_hint` on the authorize redirect, up to 256 characters | Accept `login_hint`, and map it to the account you verify. The value must be stable and unique per user |
-| ID token | Reads the ID token returned from the token endpoint | Include `sub`, and include the claim you want the customer to match on. The claim name is case-sensitive in Idira Identity |
+| ID token | Reads the ID token returned from the token endpoint | Sign it, and include `iss`, `aud` (equal to the client ID), `exp`, `iat` and `sub`, as OpenID Connect requires. Include the claim you want the customer to match on. The claim name is case-sensitive in Idira Identity |
 | Identifying claim | Matches a claim to a directory attribute. Idira documentation states the sign-in federation order `preferred_username`, then `email`, then `phone_number` | Return the Idira user name exactly as received in `login_hint`, in the same claim every time. `preferred_username` was the claim used in the one sandbox test |
 | Subject | Reads `sub` | Use an identifier that never changes and is never reused. Do not use an email address. If `sub` changes for a user, that user's federation binding fails until the customer resets it |
-| Redirect URI | Redirects to `<tenant URL>/OIDCFederation/CallBack`. Case-sensitive, exact match | Register the exact redirect URI the customer copies from **Outbound Metadata**. Do not normalise its case |
+| Redirect URI | Redirects to the **Redirect URL** on the **Outbound Metadata** tab. Case-sensitive, exact match | Register the exact redirect URI the customer copies from **Outbound Metadata**. Do not normalise its case |
 | Token endpoint | Exchanges the authorization code with the client ID and client secret | Accept the client secret as the customer enters it. Support **both** `client_secret_post` and `client_secret_basic`. Idira documentation does not state which one Idira Identity uses |
 | Timing | Allows a limited window to finish the sign-in at the provider (Idira documentation gives 10 minutes for sign-in federation) | Keep the user flow inside that window, and let a user restart |
+
+### What the checklist also grades about your provider
+
+These are not specific to Idira Identity. They are what makes your check worth using as a factor, and
+the [certification checklist](certification-checklist.md) grades them (sections 3 and 4).
+
+| Area | What your provider must do |
+|:---|:---|
+| Wrong person | A different person cannot complete your check for an account they do not own (3.1) |
+| Failed or abandoned check | A failed, declined, abandoned, or incomplete check returns an OIDC error or no authorization code, and never an ID token (3.2) |
+| Authorization code | Single-use and short-lived (3.3) |
+| ID token | Signed, with `iss`, `aud` (equal to the client ID), `exp` and `iat` (3.4) |
+| Privacy | Process and retain biometric data, identity documents, and images only as your published privacy statement says, and keep document images, document numbers, and biometric templates out of the ID token (4.1) |
+| Secrets in logs and URLs | Never write client secrets, authorization codes, or tokens to logs or debug output. Never send credentials or tokens in a URL or query string, except the authorization code and state in the standard redirect (4.2) |
 
 ---
 
@@ -170,8 +186,8 @@ these steps already; keep them and fill in your own values.
 |:---|:---|
 | **Map federated user to existing directory user** | **Required** |
 | **Federated user attribute to be mapped** | The claim your provider returns the user name in, for example `preferred_username`. Case-sensitive |
-| **Mapped Directory service** | **Any Directory Service**, or the one that holds the customer's users |
-| **Directory user attribute to be mapped** | The attribute that holds the same value as the claim, for example **Name** for a login name. Do not select **Uuid** unless your provider returns the user's Idira UUID |
+| **Mapped directory service** (optional) | The directory service to search first for existing users, for example the one that holds the customer's users |
+| **Directory user attribute to be mapped** | The attribute that holds the same value as the claim, for example **Name** for a login name. Do not select the UUID attribute unless your provider returns the user's Idira UUID |
 | **Update cloud users with federated user attributes** | Cleared |
 | **Update federated users with attributes from external IdP** | Cleared |
 
@@ -196,11 +212,12 @@ The customer adds your provider to a profile, and a policy decides who gets the 
 3. In the second challenge column, select **External Identity Provider (IdP)** and then the provider
    created in section 6. Select nothing else in that column.
 4. Select **OK**.
-5. Go to **Manage > Policies > Access to platform**, select or add a policy set, set the policy active
-   and assign it to a role that contains only the test users.
-6. Under **Authentication Policies > Authentication**, set **Enable authentication policy controls** to
-   **Yes**. Use **Use Authentication Rules**, select the profile as the default profile or add a rule
-   with filters, and save.
+5. Go to **Manage > Policies**, select a policy set or select **Add Policy Set**, and scope it to the
+   test users first.
+6. Go to **Authentication Policies > Idira Identity > Idira Identity Security Platform**. Set
+   **Enable authentication policy controls** to **Yes**. Select **Use Authentication Rules**, then
+   either select the profile in the **Default Profile** drop-down or select **Add Rule** to apply it
+   with filters. Save.
 
 Three behaviours decide whether your check is actually enforced. Say so in your customer
 documentation:
@@ -213,8 +230,9 @@ documentation:
   duration, Idira Identity does not ask again. The default is 30 minutes. For a high-assurance check
   the customer sets a short duration.
 
-For users flagged by a risk signal, Idira Identity also offers the **Access Orchestrator**, an early
-access feature, that lets a customer send only some users to your check with If and Else branching.
+For adaptive branching that authentication rules cannot express, Idira Identity also offers the
+**Access Orchestrator**. The User Portal option is an early access feature that Technical Support
+enables on request.
 
 ---
 
@@ -241,7 +259,7 @@ access feature, that lets a customer send only some users to your check with If 
 | Your provider reports a missing or invalid `request_uri`, for example `request_uri is required when PAR is enabled for this client` | PAR is required on the client Idira Identity uses. Set PAR to not required on the client whose ID matches the `client_id` in the authorize request. Save, reload, and confirm the setting kept |
 | Idira Identity logs **Failed login** with `Auth session was abandoned or expired` | Idira Identity did not receive a valid callback. Check the authorize request for `error` and `error_description`, and check for a closed tab or an unfinished check |
 | Your provider rejects `/authorize` and names `code_challenge` | PKCE settings disagree. Make **Enable PKCE** in Idira Identity match your client |
-| Redirect URI error | The URI does not match. Copy the **Redirect URL** again from **Outbound Metadata**. Check case, for example `CallBack` |
+| Redirect URI error | The URI does not match. Copy the **Redirect URL** again from **Outbound Metadata**, and check that every character, including case, matches what you registered |
 | Sign-in is denied after your check | No directory user matched. Check the federated attribute name (case-sensitive), the value in a decoded ID token, and the directory attribute. A claim your provider never sends, such as `UserPrincipalName`, matches nothing |
 | `invalid_scope` | A requested scope is not supported. Remove scopes one at a time on the **Outbound Metadata** tab |
 | No ID token comes back | The client must be OIDC and the `openid` scope must be allowed |
@@ -304,6 +322,7 @@ customer something about them. Ask your Idira Technical Alliances contact.
 
 | Version | Date | Change |
 |:---|:---|:---|
+| 1.3 | 2026-12-17 | **[Fixed]** Checked against the Idira documentation. The redirect URL is no longer written with a fixed letter case, because the documentation and one sandbox test differ: the customer copies it from Outbound Metadata. The policy steps use the documented path, **Authentication Policies > Idira Identity > Idira Identity Security Platform**. The mapped directory service is optional, as documented. The ID token row lists `iss`, `aud`, `exp` and `iat`, which checklist 3.4 grades. The Access Orchestrator description follows the documentation. The Scope row says the scope list was seen in one sandbox test. Section 5 now states the provider behaviours that checklist sections 3 and 4 grade, which the guide had left out. No requirement changed. — Idira Technical Alliances |
 | 1.2 | 2026-12-17 | **[Updated]** The use cases in section 2 are final: two are supported, and three are marked not covered rather than not established. The customer-documentation references point to checklist section 5, and the new [documentation template](documentation-template.md) is linked. The kit is named **Identity Verification**. No requirement changed. — Idira Technical Alliances |
 | 1.1 | 2026-12-16 | **[Updated]** The kit is **Available**, and is open for development and certification. Mechanism usage remains an early access feature that your Idira Technical Alliances contact enables per tenant on request. — Idira Technical Alliances |
 | 1.0 | 2026-12-15 | **[Added]** First publication, as the second kit in the Identity Access Management workflow, for identity verification and biometric vendors that act as a sign-in factor in Idira Identity. Published as **Preview**: Mechanism usage is an early access feature, and section 9 lists the points Idira documentation does not state. — Idira Technical Alliances |

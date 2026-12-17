@@ -5,7 +5,7 @@
 **Idira Product:** Idira Identity Security Platform (Idira Identity)
 **Type:** Documentation Template
 **Status:** Available
-**Version:** 1.0
+**Version:** 1.1
 **Author:** Idira Technical Alliances
 **Last Updated:** 2026-12-17
 
@@ -122,7 +122,7 @@ authentication profile to it"}.
 | {Pushed authorization requests} | Not required | Idira Identity does not send a pushed authorization request. |
 | {Token endpoint authentication} | {`client_secret_post` or `client_secret_basic`} | {Vendor} accepts both. Use the method that worked in your test. |
 | {Login hint mapping} | The Idira Identity user name | Must be stable and unique per user. |
-| {Redirect URI} | The **Redirect URL** from Idira Identity **Outbound Metadata** | Exact match. Case-sensitive. |
+| {Redirect URI} | The **Redirect URL** from Idira Identity **Outbound Metadata**, copied exactly | Exact match. Case-sensitive. |
 | {Scopes} | `openid`, plus {the scopes {Vendor} requires} | An unsupported scope returns `invalid_scope`. |
 | {Claims in the ID token} | `{claim}`, equal to the Idira Identity user name | Idira Identity reads the ID token. |
 
@@ -152,8 +152,8 @@ authentication profile to it"}.
 |:---|:---|
 | **Map federated user to existing directory user** | **Required** |
 | **Federated user attribute to be mapped** | `{claim}`. The name is case-sensitive |
-| **Mapped Directory service** | **Any Directory Service**, or the one that holds your users |
-| **Directory user attribute to be mapped** | {The attribute that holds the same value as the claim, for example **Name** for a login name} |
+| **Mapped directory service** (optional) | The directory service to search first for existing users, for example the one that holds your users |
+| **Directory user attribute to be mapped** | {The attribute that holds the same value as the claim, for example **Name** for a login name. Do not select the UUID attribute unless your service returns the user's Idira UUID} |
 | **Update cloud users with federated user attributes** | Cleared |
 | **Update federated users with attributes from external IdP** | Cleared |
 
@@ -172,11 +172,12 @@ A Mechanism provider has no **Group Mappings** or **Routing Rules** tabs.
 3. In the second challenge column, select **External Identity Provider (IdP)** and then the
    provider you created. Select **nothing else** in that column.
 4. Select **OK**.
-5. Go to **Manage > Policies > Access to platform**. Select or add a policy set, set the policy to
-   active, and assign it to a role. Start with a role that contains only test users.
-6. Under **Authentication Policies > Authentication**, set **Enable authentication policy controls**
-   to **Yes**. Select **Use Authentication Rules**, select the profile as the default profile or add a
-   rule with filters, and save.
+5. Go to **Manage > Policies**. Select a policy set or select **Add Policy Set**, and scope it to
+   your test users first.
+6. Go to **Authentication Policies > Idira Identity > Idira Identity Security Platform**. Set
+   **Enable authentication policy controls** to **Yes**. Select **Use Authentication Rules**, then
+   either select the profile in the **Default Profile** drop-down or select **Add Rule** to apply it
+   with filters. Save.
 
 Three settings decide whether {Vendor} is actually enforced.
 
@@ -208,7 +209,7 @@ Three settings decide whether {Vendor} is actually enforced.
 |:---|:---|
 | {Vendor} reports a missing or invalid `request_uri` | Pushed authorization requests are required on the client. {Steps to turn that off in {Vendor}.} Save, reload, and confirm the setting kept. |
 | {Vendor} rejects `/authorize` and names `code_challenge` | PKCE settings disagree. Make **Enable PKCE** in Idira Identity match {Vendor}. |
-| Redirect URI error | The URI does not match. Copy the **Redirect URL** again from **Outbound Metadata**. Check case, for example `CallBack`. |
+| Redirect URI error | The URI does not match. Copy the **Redirect URL** again from **Outbound Metadata**, and check that every character, including case, matches what you registered. |
 | Sign-in is denied after the {Vendor} check | No directory user matched. Check the federated attribute name (case-sensitive), the claim value in a decoded ID token, and the directory attribute. |
 | **Failed login** with `Auth session was abandoned or expired` | Idira Identity did not receive a valid callback. Check the authorize request in the browser Network tab for `error` and `error_description`. Check for a closed tab or an unfinished check. |
 | `invalid_scope` | A requested scope is not supported. Remove scopes one at a time on the **Outbound Metadata** tab. |
@@ -240,4 +241,5 @@ Three settings decide whether {Vendor} is actually enforced.
 
 | Version | Date | Change |
 |:---|:---|:---|
+| 1.1 | 2026-12-17 | **[Fixed]** Checked against the Idira documentation. The policy steps use the documented path, **Authentication Policies > Idira Identity > Idira Identity Security Platform**. The mapped directory service is optional, as documented, and the UUID attribute warning is restored. The redirect URL is no longer written with a fixed letter case. — Idira Technical Alliances |
 | 1.0 | 2026-12-17 | **[Added]** First publication. A starting point for the customer documentation that section 5 of the certification checklist grades. — Idira Technical Alliances |
