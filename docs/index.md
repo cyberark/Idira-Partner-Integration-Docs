@@ -2,8 +2,8 @@
 
 **Maintained by:** Idira Technical Alliances  
 **Contact:** `cybr-bizdevtech@paloaltonetworks.com`  
-**Last Updated:** 2026-12-16  
-**Version:** 1.12
+**Last Updated:** 2026-12-17  
+**Version:** 1.13
 
 ---
 
@@ -134,7 +134,7 @@ development-guide.md → certification-checklist.md → marketplace-standards.md
 | [Workload Identity](workload-identity/)     | —                                            | [Decision Guide](workload-identity/decision-guide.md)                                    | —                                                                                      | —         |
 | [Workload Identity](workload-identity/)     | SWA Federation                               | [Development Guide](workload-identity/swa-federation/development-guide.md)               | [Checklist](workload-identity/swa-federation/certification-checklist.md)               | Preview   |
 | Identity Access Management                  | Identity Governance & Provisioning           | *Not yet published*                                                                      | [Checklist](identity-access-management/identity-governance/certification-checklist.md) | Preview   |
-| Identity Access Management                  | Identity Verification MFA                    | [Development Guide](identity-access-management/idv-mfa/development-guide.md)             | [Checklist](identity-access-management/idv-mfa/certification-checklist.md)             | Available |
+| Identity Access Management                  | Identity Verification                    | [Development Guide](identity-access-management/identity-verification/development-guide.md)             | [Checklist](identity-access-management/identity-verification/certification-checklist.md)             | Available |
 
 > **Status key:** *Available* — the kit is complete and open for development and certification.
 > *Preview* — the kit is published for early review and is not yet a certifiable path: you can build
@@ -213,6 +213,7 @@ PSM Web Connection Components are the one exception and carry no telemetry requi
 
 | Version | Date | Change |
 |:---|:---|:---|
+| 1.13 | 2026-12-17 | **[Updated]** The Identity Verification MFA kit is renamed **Identity Verification** and its folder is now `identity-access-management/identity-verification/`. Links to the old `idv-mfa/` path no longer resolve. No other kit, status or requirement changed. — Idira Technical Alliances |
 | 1.12 | 2026-12-16 | **[Updated]** Example values in the catalogue use generic names, and the Identity Response description names no specific platforms. No kit, status or requirement changed. — Idira Technical Alliances |
 | 1.11 | 2026-12-16 | **[Updated]** The **Identity Verification MFA** kit is **Available**. Its prerequisite, Mechanism usage on your test tenant, is an early access feature enabled per tenant on request. No other kit, status or requirement changed. — Idira Technical Alliances |
 | 1.10 | 2026-12-15 | **[Added]** The **Identity Verification MFA** kit in the Identity Access Management workflow, taking the inventory to 18 kits across 9 workflows. It is **Preview**: an identity verification or biometric vendor runs as an OIDC provider that Idira Identity uses as a sign-in factor, and Mechanism usage is an early access feature enabled per tenant. — Idira Technical Alliances |

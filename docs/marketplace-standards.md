@@ -1,9 +1,9 @@
 # Idira Marketplace Integration Contribution Standards
 
 **Type:** Reference Guide  
-**Version:** 1.12  
+**Version:** 1.13  
 **Author:** Idira Technical Alliances  
-**Last Updated:** 2026-12-16
+**Last Updated:** 2026-12-17
 
 ---
 
@@ -82,8 +82,10 @@ marketing copy for a customer browsing a catalog, not technical documentation.
 
 KNOWN GAP — DO NOT FILL IT IN FROM MEMORY: §5 states that a documentation template is "ongoing for each
 development kit" and names what it must include (configuration steps, diagrams, prerequisites,
-validation tests), but the template itself is not in this file or elsewhere in this repository. If asked
-for it, say it is not published and route the request to the Idira Technical Alliances contact.
+validation tests). Only one kit publishes its template so far:
+identity-access-management/identity-verification/documentation-template.md. For any other kit the
+template is not in this file or elsewhere in this repository. If asked for it, say it is not published
+and route the request to the Idira Technical Alliances contact.
 
 SIBLING TOP-LEVEL FILES:
 - AGENTS.md — the machine entry point: read order, file graph, and hard limits
@@ -133,7 +135,7 @@ Use the provided example for each use case (see Section 3). If no example is ava
 **Short Description:**
 - SSO: `Provide secure access with Single Sign-On and MFA for [company name]`
 - MFA: `Provide secure access with MFA using [company name]`
-- An identity verification, biometric, or liveness check used as a sign-in factor (the Identity Verification MFA kit) uses the MFA short description.
+- An identity verification, biometric, or liveness check used as a sign-in factor (the Identity Verification kit) uses the MFA short description.
 
 **Idira Solution:** Identity Governance  
 **Idira Products:** Palo Alto Networks Idira® Privileged Access Manager Self-Hosted, Idira Privileged Access Manager SaaS, Idira Identity, Idira Identity Flows, Idira Identity Security Platform
@@ -240,6 +242,8 @@ Solution highlights only. Use this structure for the Marketplace listing overvie
 
 Ongoing for each development kit. Include configuration steps, diagrams, prerequisites, and validation tests.
 
+The [Identity Verification kit](identity-access-management/identity-verification/documentation-template.md) publishes its template. The other kits do not yet.
+
 > **Asset naming — decided 2026-08-11.** Every documentation asset on a listing is named **`Configuration guide`**. Exact string, sentence case, no per-integration variation. Reviewed with the technical writers and agreed in preference to "Technical Documentation"; it also replaces the default "Integration Guide" label proposed 2026-08-10. Applies to every new integration and every change to an existing one.
 >
 > The asset type is an **HTML link** — a URL to the guide, not an uploaded file. Enter the name by hand, exactly as written.
@@ -290,6 +294,7 @@ Ongoing for each development kit. Include configuration steps, diagrams, prerequ
 
 | Date | Change | Author |
 |:---|:---|:---|
+| 2026-12-17 | **[Updated]** v1.13 — The `Documentation Template` note in §5 and the AI context block say the Identity Verification kit now ships a documentation template. The kit is renamed **Identity Verification**, and its folder is now `identity-verification/`. No title format, overview structure or other standard changed. | Idira Technical Alliances |
 | 2026-12-16 | **[Updated]** v1.12 — The SSO and MFA use case states that an identity verification factor uses the MFA short description. No title format, overview structure or other standard changed. | Idira Technical Alliances |
 | 2026-10-19 | **[Updated]** v1.11 — The `Configuration guide` asset note in the AI context block and §5 now states the rule a partner acts on: enter the name by hand, exactly as written, as an HTML link. No standard, string, field or submission route changed. | Idira Technical Alliances |
 | 2026-10-14 | **[Updated]** v1.10 — The AI context block said "Sync Identities Between Systems" has no dev kit. The new `identity-access-management/identity-governance` kit is that bucket's integration, so the block now names it and notes it is Preview, leaving "Enable SSO or MFA for Users" as the one bucket with no kit. Kit counts moved from sixteen to seventeen. No standard, bucket or short description changed. | Idira Technical Alliances |

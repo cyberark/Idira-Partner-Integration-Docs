@@ -1,13 +1,13 @@
-# Idira Identity — Identity Verification MFA Development Guide
+# Idira Identity — Identity Verification Development Guide
 
 **Workflow:** Identity Access Management
-**Use Case:** Identity Verification MFA — an identity verification or biometric vendor acts as a sign-in factor
+**Use Case:** Identity Verification — an identity verification or biometric vendor acts as a sign-in factor
 **Idira Product:** Idira Identity Security Platform (Idira Identity)
 **Type:** Development Guide
 **Status:** Available
-**Version:** 1.1
+**Version:** 1.2
 **Author:** Idira Technical Alliances
-**Last Updated:** 2026-12-16
+**Last Updated:** 2026-12-17
 
 > **Not sure this is the right guide?** Use this guide if you are an identity verification (IDV), biometric, or liveness vendor whose service can run as an OpenID Connect (OIDC) provider, and you want a customer's Idira Identity users to complete your check as an additional factor at sign-in. If you want single sign-on into your product, or you provision users, this is not the kit — see the [decision guide](../../decision-guide.md).
 
@@ -77,11 +77,15 @@ that profile through a policy.
 
 | Use case | What the user does | Status in this kit |
 |:---|:---|:---|
-| Additional factor at sign-in | Signs in to the Idira Identity User Portal, then completes your check | **In scope** |
-| Step-up for a subset of users | Same, applied only to a role, a risk level, or another rule condition | **In scope** — through authentication rules or Access Orchestrator |
-| Account recovery, such as password or MFA reset | Completes your check before a reset | Not established — see section 9 |
-| Privileged session or credential retrieval step-up | Completes your check before privileged access | Not established — see section 9 |
-| Endpoint, RADIUS, or application launch | Completes your check at those entry points | Not established — see section 9 |
+| Additional factor at sign-in | Signs in to the Idira Identity User Portal, completes the password challenge, then completes your check | **Supported.** Graded by the [certification checklist](certification-checklist.md) |
+| Step-up for a subset of users | The same flow, applied only to a role, a risk level, or another rule condition that the customer sets in an authentication rule or Access Orchestrator | **Supported.** Graded by the same checks, with check 6.4 covering users outside the rule |
+| Account recovery, such as password or MFA reset | Completes your check before a reset | **Not covered.** Idira documentation does not say whether this works, so this kit neither certifies it nor lets you claim it (section 9) |
+| Privileged session or credential retrieval step-up | Completes your check before privileged access | **Not covered**, for the same reason (section 9) |
+| Endpoint, RADIUS, or application launch | Completes your check at those entry points | **Not covered**, for the same reason (section 9) |
+
+Build for the two supported use cases. If you want a use case that is not covered, demonstrate it with
+your Idira Technical Alliances contact first. Do not describe it as supported in your documentation
+until then (checklist 5.7).
 
 ---
 
@@ -96,7 +100,8 @@ that profile through a policy.
 5. If a user matches, sign-in completes. If none matches and matching is **Required**, sign-in is denied.
 
 The customer's administrator configures all of this in Idira Identity Administration. Your product
-documentation is what makes that possible (checklist section 6).
+documentation is what makes that possible (checklist section 5). Start from the
+[documentation template](documentation-template.md).
 
 ---
 
@@ -147,8 +152,9 @@ standards-conformant has to line up with it.
 
 ## 6. Configure the Provider in Idira Identity
 
-The customer does this. Write your documentation (checklist section 6) so it can be followed with
-only your product page and this guide.
+The customer does this. Write your documentation (checklist section 5) so it can be followed with
+only your product page and this guide. The [documentation template](documentation-template.md) carries
+these steps already; keep them and fill in your own values.
 
 1. Go to **Setup > Deployment > Identity sources > External identity providers**. On the **External
    Identity Providers** tab, select **Add**.
@@ -277,7 +283,7 @@ customer something about them. Ask your Idira Technical Alliances contact.
 - [ ] Mechanism usage is enabled on your Idira test tenant.
 - [ ] Your provider meets every row of section 5.
 - [ ] You can run the three negative tests in section 8 and capture the result.
-- [ ] Your customer documentation covers section 6, section 7, and the bypass behaviours in section 7.
+- [ ] You have started your customer documentation from the [documentation template](documentation-template.md), and it covers section 6, section 7, and the bypass behaviours in section 7.
 - [ ] You know your answer for each point in section 9 that touches your product.
 
 ---
@@ -286,6 +292,7 @@ customer something about them. Ask your Idira Technical Alliances contact.
 
 - [Configure external identity providers as an authentication factor](https://docs.cyberark.com/setup/latest/en/identity/coreservices/authenticate/enable-ext-idp/)
 - [Federate with an external IdP using OIDC](https://docs.cyberark.com/setup/latest/en/identity/coreservices/usersroles/oidcexternalidp/)
+- [Documentation template](documentation-template.md)
 - [The Partner Integration Journey](../../journey.md)
 - [Marketplace content standards](../../marketplace-standards.md)
 - [Naming crosswalk](../../naming-crosswalk.md)
@@ -297,5 +304,6 @@ customer something about them. Ask your Idira Technical Alliances contact.
 
 | Version | Date | Change |
 |:---|:---|:---|
+| 1.2 | 2026-12-17 | **[Updated]** The use cases in section 2 are final: two are supported, and three are marked not covered rather than not established. The customer-documentation references point to checklist section 5, and the new [documentation template](documentation-template.md) is linked. The kit is named **Identity Verification**. No requirement changed. — Idira Technical Alliances |
 | 1.1 | 2026-12-16 | **[Updated]** The kit is **Available**, and is open for development and certification. Mechanism usage remains an early access feature that your Idira Technical Alliances contact enables per tenant on request. — Idira Technical Alliances |
 | 1.0 | 2026-12-15 | **[Added]** First publication, as the second kit in the Identity Access Management workflow, for identity verification and biometric vendors that act as a sign-in factor in Idira Identity. Published as **Preview**: Mechanism usage is an early access feature, and section 9 lists the points Idira documentation does not state. — Idira Technical Alliances |

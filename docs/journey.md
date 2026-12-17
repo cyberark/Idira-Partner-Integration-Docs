@@ -1,9 +1,9 @@
 # The Partner Integration Journey
 
 **Type:** Journey Overview
-**Version:** 2.3
+**Version:** 2.4
 **Author:** Idira Technical Alliances
-**Last Updated:** 2026-12-16
+**Last Updated:** 2026-12-17
 
 ---
 
@@ -89,7 +89,7 @@ If your workflow has its own decision guide, read that next:
 | Secrets Management | [`secrets-management/decision-guide.md`](secrets-management/decision-guide.md) | Deployment and retrieval pattern — four paths |
 | Workload Identity | [`workload-identity/decision-guide.md`](workload-identity/decision-guide.md) | **Not kit choice — this workflow has one kit.** It tests whether your integration belongs here at all rather than in Secrets Management or Discovery, and resolves the `SWA` acronym collision |
 
-Audit Service and Identity Response each have a single use case and no decision guide — go straight to the kit from [`index.md`](index.md). Identity Access Management has two kits, Identity Governance & Provisioning and Identity Verification MFA, and no workflow decision guide; choose between them in [Which Integration Do I Select?](decision-guide.md). Identity Governance & Provisioning is Preview and publishes its certification checklist ahead of its development guide, and both require a production or pilot customer to be named before certification — know that before you commit engineering time. Workload Identity also has a single kit but *does* carry a decision guide, because establishing a workload identity is routinely misfiled as retrieving a secret — read it rather than skipping on the single-kit pattern.
+Audit Service and Identity Response each have a single use case and no decision guide — go straight to the kit from [`index.md`](index.md). Identity Access Management has two kits, Identity Governance & Provisioning and Identity Verification, and no workflow decision guide; choose between them in [Which Integration Do I Select?](decision-guide.md). Identity Governance & Provisioning is Preview and publishes its certification checklist ahead of its development guide, and both require a production or pilot customer to be named before certification — know that before you commit engineering time. Workload Identity also has a single kit but *does* carry a decision guide, because establishing a workload identity is routinely misfiled as retrieving a secret — read it rather than skipping on the single-kit pattern.
 
 ### 3.2 Submit the integration request
 
@@ -123,7 +123,7 @@ The environment you receive depends on what you are building:
 | PSM Connectors | PAM Self-Hosted, or Privilege Cloud (SaaS) with the Connector agent (PSM component) installed on your own Windows server |
 | Identity Response | Identity Security Platform SaaS on the C3 Integrations Platform — `https://c3.cyberark.cloud` |
 | Identity Access Management (Identity Governance & Provisioning) | Confirmed per build with your Business Development representative: an Identity Security Platform tenant, plus Idira Privileged Access Manager if your integration manages Safes (pattern D). Say which patterns you are building at provisioning |
-| Identity Access Management (Identity Verification MFA) | An Identity Security Platform test tenant, confirmed per build with your Business Development representative. Mechanism usage for external identity providers is an early access feature that your Idira Technical Alliances contact enables on that tenant on request, so ask for it when you ask for the environment |
+| Identity Access Management (Identity Verification) | An Identity Security Platform test tenant, confirmed per build with your Business Development representative. Mechanism usage for external identity providers is an early access feature that your Idira Technical Alliances contact enables on that tenant on request, so ask for it when you ask for the environment |
 | Workload Identity (SWA Federation) | Confirmed per build with your Business Development representative. Secure Workload Access is delivered as part of Secrets Manager SaaS, but the environment also has to cover the platform your workloads attest from — EC2, Google Cloud, or Kubernetes — so tell us which one at provisioning rather than assuming the Secrets Management row applies |
 
 Environment credentials are never published in these docs. If you need credentials for your environment, email **cybr-bizdevtech@paloaltonetworks.com**.
@@ -267,6 +267,7 @@ Questions at any stage: **cybr-bizdevtech@paloaltonetworks.com**
 
 | Date | Change | Author |
 |:---|:---|:---|
+| 2026-12-17 | **[Updated]** v2.4 — The kit is renamed **Identity Verification**, and its folder is now `identity-verification/`. The §3.1 note and the Stage 2 environment row use the new name. No stage, gate or requirement changed. | Idira Technical Alliances |
 | 2026-12-16 | **[Fixed]** v2.3 — The §3.1 note says only Identity Governance & Provisioning is Preview; Identity Verification MFA is Available. | Idira Technical Alliances |
 | 2026-12-16 | **[Added]** v2.2 — Stage 2 gains an environment row for Identity Verification MFA, including that Mechanism usage is enabled on request. | Idira Technical Alliances |
 | 2026-12-16 | **[Fixed]** v2.1 — The single-use-case note in §3.1 no longer says Identity Access Management has one kit. It names both kits, Identity Governance & Provisioning and Identity Verification MFA, and says which one lacks a development guide. No kit, status or requirement changed. | Idira Technical Alliances |

@@ -1,9 +1,9 @@
 # AGENTS.md — Machine Entry Point
 
 **Type:** Repository Manifest
-**Version:** 1.7
+**Version:** 1.8
 **Author:** Idira Technical Alliances
-**Last Updated:** 2026-12-15
+**Last Updated:** 2026-12-17
 
 ---
 
@@ -114,11 +114,13 @@ Workflows and kits:
 | `identity-response/` | no | `response-actions/` |
 | `psm-connectors/` | yes | `web-connection-component/` |
 | `workload-identity/` | yes — inbound boundary, not kit choice | `swa-federation/` |
-| `identity-access-management/` | no | `identity-governance/` — checklist only, guide not yet published; `idv-mfa/` |
+| `identity-access-management/` | no | `identity-governance/` — checklist only, guide not yet published; `identity-verification/` |
 
-Every kit directory holds exactly two files: `development-guide.md` and `certification-checklist.md`,
-with one exception: `identity-access-management/identity-governance/` is Preview and publishes its
-checklist ahead of its guide. Do not reconstruct the guide from the checklist — §5 applies.
+Every kit directory holds two files: `development-guide.md` and `certification-checklist.md`. There are
+two exceptions. `identity-access-management/identity-governance/` is Preview and publishes its
+checklist ahead of its guide; do not reconstruct the guide from the checklist — §5 applies.
+`identity-access-management/identity-verification/` also holds `documentation-template.md`, the
+starting point for the customer documentation its checklist grades in section 5.
 
 ---
 
@@ -183,6 +185,7 @@ field are all worth reporting; that is how the corpus gets fixed.
 
 ### Change Log
 
+- **[Updated]** v1.8 — The Identity Verification MFA kit is renamed **Identity Verification** and its folder is now `identity-access-management/identity-verification/`. Links to the old `idv-mfa/` path no longer resolve. The kit also gains a `documentation-template.md`, so the two-file rule in §4 now states that exception. No read order, stop rule or requirement changed. — Idira Technical Alliances
 - **[Added]** v1.7 — The `identity-access-management/idv-mfa/` kit added to the graph in §4, taking the corpus to eighteen kits
   across nine workflows. It is Available and has both a development guide and a certification checklist.
   No read order, stop rule or requirement changed. — Idira Technical Alliances
