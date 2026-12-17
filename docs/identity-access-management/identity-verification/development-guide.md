@@ -80,7 +80,7 @@ that profile through a policy.
 | Use case | What the user does | Status in this kit |
 |:---|:---|:---|
 | Additional factor at sign-in | Signs in to the Idira Identity User Portal, completes the password challenge, then completes your check | **Supported.** Graded by the [certification checklist](certification-checklist.md) |
-| Step-up for a subset of users | The same flow, applied only to a role, a risk level, or another rule condition that the customer sets in an authentication rule or Access Orchestrator | **Supported.** Graded by the same checks, with check 6.4 covering users outside the rule |
+| Step-up for a subset of users | The same flow, applied only to the roles a policy set is assigned to, or only when a condition in an authentication rule matches, such as the user's risk level | **Supported.** Graded by the same checks, with check 6.4 covering users outside the policy's scope |
 | Account recovery, such as password or MFA reset | Completes your check before a reset | **Not covered.** Idira documentation does not say whether this works, so this kit neither certifies it nor lets you claim it (section 9) |
 | Privileged session or credential retrieval step-up | Completes your check before privileged access | **Not covered**, for the same reason (section 9) |
 | Endpoint, RADIUS, or application launch | Completes your check at those entry points | **Not covered**, for the same reason (section 9) |
@@ -212,8 +212,9 @@ The customer adds your provider to a profile, and a policy decides who gets the 
 3. In the second challenge column, select **External Identity Provider (IdP)** and then the provider
    created in section 6. Select nothing else in that column.
 4. Select **OK**.
-5. Go to **Manage > Policies**, select a policy set or select **Add Policy Set**, and scope it to the
-   test users first.
+5. Go to **Manage > Policies** and select **Add Policy Set**, or select an existing one. Leave **Set
+   policy to active** selected. Under the policy assignment, select **Specified roles** and add a role
+   that contains only your test users.
 6. Go to **Authentication Policies > Idira Identity > Idira Identity Security Platform**. Set
    **Enable authentication policy controls** to **Yes**. Select **Use Authentication Rules**, then
    either select the profile in the **Default Profile** drop-down or select **Add Rule** to apply it
@@ -251,6 +252,8 @@ enables on request.
    your service must occur.
 7. **Negative test, no match.** Complete your check with an identity that maps to no directory user. With
    **Required**, sign-in must be denied.
+8. **Negative test, abandoned check.** Close the tab, or let the check expire. The user must stay signed
+   out, and a retry must work.
 
 ### Troubleshoot
 
@@ -299,8 +302,11 @@ customer something about them. Ask your Idira Technical Alliances contact.
 
 - [ ] You have read the [certification checklist](certification-checklist.md).
 - [ ] Mechanism usage is enabled on your Idira test tenant.
+- [ ] You can state what your check proves, for example liveness only or a match against an ID document, without claiming an assurance level (checklist 1.1).
+- [ ] You have at least one production or pilot customer in mind before you submit (checklist 1.3).
+- [ ] You have planned a demonstration, a 2–5 minute video or a live call. It is recommended, not a gate (checklist 7.1).
 - [ ] Your provider meets every row of section 5.
-- [ ] You can run the three negative tests in section 8 and capture the result.
+- [ ] You can run the four negative tests in section 8 and capture the result.
 - [ ] You have started your customer documentation from the [documentation template](documentation-template.md), and it covers section 6, section 7, and the bypass behaviours in section 7.
 - [ ] You know your answer for each point in section 9 that touches your product.
 
@@ -322,7 +328,7 @@ customer something about them. Ask your Idira Technical Alliances contact.
 
 | Version | Date | Change |
 |:---|:---|:---|
-| 1.3 | 2026-12-17 | **[Fixed]** Checked against the Idira documentation. The redirect URL is no longer written with a fixed letter case, because the documentation and one sandbox test differ: the customer copies it from Outbound Metadata. The policy steps use the documented path, **Authentication Policies > Idira Identity > Idira Identity Security Platform**. The mapped directory service is optional, as documented. The ID token row lists `iss`, `aud`, `exp` and `iat`, which checklist 3.4 grades. The Access Orchestrator description follows the documentation. The Scope row says the scope list was seen in one sandbox test. Section 5 now states the provider behaviours that checklist sections 3 and 4 grade, which the guide had left out. No requirement changed. — Idira Technical Alliances |
+| 1.3 | 2026-12-17 | **[Fixed]** Checked against the Idira documentation and walked row by row against the certification checklist. The redirect URL is no longer written with a fixed letter case, because the documentation and one sandbox test differ: the customer copies it from Outbound Metadata. The policy steps use the documented path, **Authentication Policies > Idira Identity > Idira Identity Security Platform**. The mapped directory service is optional, as documented. The ID token row lists `iss`, `aud`, `exp` and `iat`, which checklist 3.4 grades. The Access Orchestrator description follows the documentation. The Scope row says the scope list was seen in one sandbox test. Section 5 now states the provider behaviours that checklist sections 3 and 4 grade, which the guide had left out. The step-up use case is scoped by the roles a policy set is assigned to, or by a matching authentication rule condition such as risk level. The policy steps say to assign the policy set to specified roles. Verify has a fourth negative test, the abandoned check (checklist 6.5), and the pre-development list covers checklist 1.1, 1.3 and 7.1. No requirement changed. — Idira Technical Alliances |
 | 1.2 | 2026-12-17 | **[Updated]** The use cases in section 2 are final: two are supported, and three are marked not covered rather than not established. The customer-documentation references point to checklist section 5, and the new [documentation template](documentation-template.md) is linked. The kit is named **Identity Verification**. No requirement changed. — Idira Technical Alliances |
 | 1.1 | 2026-12-16 | **[Updated]** The kit is **Available**, and is open for development and certification. Mechanism usage remains an early access feature that your Idira Technical Alliances contact enables per tenant on request. — Idira Technical Alliances |
 | 1.0 | 2026-12-15 | **[Added]** First publication, as the second kit in the Identity Access Management workflow, for identity verification and biometric vendors that act as a sign-in factor in Idira Identity. Published as **Preview**: Mechanism usage is an early access feature, and section 9 lists the points Idira documentation does not state. — Idira Technical Alliances |

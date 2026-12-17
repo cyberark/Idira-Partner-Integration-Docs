@@ -172,8 +172,9 @@ A Mechanism provider has no **Group Mappings** or **Routing Rules** tabs.
 3. In the second challenge column, select **External Identity Provider (IdP)** and then the
    provider you created. Select **nothing else** in that column.
 4. Select **OK**.
-5. Go to **Manage > Policies**. Select a policy set or select **Add Policy Set**, and scope it to
-   your test users first.
+5. Go to **Manage > Policies** and select **Add Policy Set**, or select an existing one. Leave **Set
+   policy to active** selected. Under the policy assignment, select **Specified roles** and add a role
+   that contains only your test users.
 6. Go to **Authentication Policies > Idira Identity > Idira Identity Security Platform**. Set
    **Enable authentication policy controls** to **Yes**. Select **Use Authentication Rules**, then
    either select the profile in the **Default Profile** drop-down or select **Add Rule** to apply it
@@ -202,6 +203,8 @@ Three settings decide whether {Vendor} is actually enforced.
    occur.
 7. **No match.** Complete the check with an identity that maps to no directory user. With **Required**,
    sign-in must be denied.
+8. **Abandoned check.** Close the tab, or let the check expire. The user must stay signed out, and a
+   retry must work.
 
 ## Troubleshoot
 
@@ -241,5 +244,5 @@ Three settings decide whether {Vendor} is actually enforced.
 
 | Version | Date | Change |
 |:---|:---|:---|
-| 1.1 | 2026-12-17 | **[Fixed]** Checked against the Idira documentation. The policy steps use the documented path, **Authentication Policies > Idira Identity > Idira Identity Security Platform**. The mapped directory service is optional, as documented, and the UUID attribute warning is restored. The redirect URL is no longer written with a fixed letter case. — Idira Technical Alliances |
+| 1.1 | 2026-12-17 | **[Fixed]** Checked against the Idira documentation. The policy steps use the documented path, **Authentication Policies > Idira Identity > Idira Identity Security Platform**. The mapped directory service is optional, as documented, and the UUID attribute warning is restored. The redirect URL is no longer written with a fixed letter case. The policy steps assign the policy set to specified roles, and Verify has the abandoned-check test that checklist 6.5 grades. — Idira Technical Alliances |
 | 1.0 | 2026-12-17 | **[Added]** First publication. A starting point for the customer documentation that section 5 of the certification checklist grades. — Idira Technical Alliances |
